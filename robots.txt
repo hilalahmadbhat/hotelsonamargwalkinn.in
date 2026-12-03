@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap Index for Google Search Engine Optimization
+Sitemap: https://hotelsonamargwalkinn.in/sitemap.xml

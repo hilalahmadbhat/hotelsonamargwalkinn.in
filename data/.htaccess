@@ -1,0 +1,8 @@
+# Protect SQLite database from direct HTTP downloads
+<Files "*.sqlite">
+    Require all denied
+</Files>
+<Files "*.db">
+    Require all denied
+</Files>
+Options -Indexes
