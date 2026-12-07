@@ -359,11 +359,30 @@ section.py-5 {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  text-decoration: none;
+  white-space: nowrap;
   transition: var(--transition-smooth);
 }
 .site-topbar a:hover {
   color: var(--color-gold-border);
   text-decoration: none;
+}
+.site-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+@media (max-width: 767.98px) {
+  .site-topbar {
+    font-size: 0.74rem;
+    padding: 0.5rem 0.75rem;
+  }
+  .site-topbar-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
 }
 
 /* Main Navigation with Logo */
@@ -888,10 +907,7 @@ section.py-5 {
   color: var(--color-primary-dark);
 }
 .menu-item-price {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--color-primary);
+  display: none !important;
 }
 
 /* Gallery Grid */
@@ -1652,23 +1668,29 @@ section.bg-pine-deep {
     font-size: 2rem;
   }
   .floating-contact-wrap {
-    bottom: 20px;
-    right: 20px;
-    gap: 10px;
+    bottom: 18px;
+    left: 16px;
+    right: 16px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    pointer-events: none;
   }
   .floating-btn {
-    width: 48px;
-    height: 48px;
+    width: 50px;
+    height: 50px;
     font-size: 22px;
+    pointer-events: auto;
   }
   .floating-btn .floating-btn-label {
     display: none !important;
   }
-  .floating-whatsapp {
-    bottom: 20px;
-    right: 20px;
-    width: 48px;
-    height: 48px;
+  a.floating-whatsapp:not(.floating-btn) {
+    bottom: 18px;
+    right: 16px;
+    width: 50px;
+    height: 50px;
     font-size: 22px;
   }
 }

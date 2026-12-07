@@ -7,7 +7,14 @@
   <meta name="description" content="Experience alpine luxury in the Super Deluxe Mountain View Room at Hotel Sonamarg Walk Inn. 240 sq. ft., front-facing glacier peak balcony, dual electric heating blankets, high-pressure hot shower. From ₹3,499/night.">
   <meta name="keywords" content="super deluxe room hotel sonamarg walk inn, sonamarg walk inn mountain view, luxury heated suite sonamarg, sonamarg walk inn goibibo">
   <link rel="canonical" href="https://hotelsonamargwalkinn.in/room-super-deluxe.html">
-  <link rel="icon" type="image/png" href="images/logo.png">
+  <!-- Favicons (Extracted from Official Hotel Logo) -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#07351A">
 
   <!-- Open Graph
   <meta property="og:site_name" content="Hotel Sonamarg Walk Inn"> -->
@@ -60,16 +67,17 @@
   </script>
 </head>
 <body>
-
-  <!-- Top Contact Bar -->
-  <!-- Top Bar: Address & Phone Number Only -->
-  <div class="site-topbar d-none d-md-block">
+  <!-- Top Bar: Map Link (Desktop), Phone & Email (Desktop & Mobile) -->
+  <div class="site-topbar">
     <div class="container px-3 d-flex justify-content-between align-items-center">
-      <div class="d-flex align-items-center">
-        <span><i class="bi bi-geo-alt me-1 text-white"></i> Estate Sonamarg, Sonamarg Market, Kashmir 191203</span>
+      <div class="d-none d-md-flex align-items-center">
+        <a href="https://maps.google.com/?q=Hotel+Sonamarg+Walk+Inn,+Sonamarg,+Jammu+and+Kashmir+191203" target="_blank" rel="noopener" aria-label="View Hotel Sonamarg Walk Inn on Google Maps">
+          <i class="bi bi-geo-alt-fill text-white"></i> Estate Sonamarg, Sonamarg Market &bull; View Map
+        </a>
       </div>
-      <div class="d-flex align-items-center">
-        <a href="tel:+918494006425"><i class="bi bi-telephone-fill me-1 text-white"></i> +91 8494006425</a>
+      <div class="site-topbar-right">
+        <a href="tel:+918494006425"><i class="bi bi-telephone-fill text-white"></i> +91 8494006425</a>
+        <a href="mailto:info@hotelsonamargwalkinn.in"><i class="bi bi-envelope-fill text-white"></i> info@hotelsonamargwalkinn.in</a>
       </div>
     </div>
   </div>
@@ -95,9 +103,7 @@
           <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
           <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
           <li class="nav-item ms-lg-3 my-2 my-lg-0">
-            <button class="btn btn-brand-green btn-sm" data-bs-toggle="modal" data-bs-target="#bookingModal">
-              <i class="bi bi-calendar2-check"></i> Book Now
-            </button>
+            <a href="contact.html#enquiry-form" class="btn btn-brand-green btn-sm"><i class="bi bi-envelope-paper"></i> Enquire Now</a>
           </li>
         </ul>
       </div>
@@ -145,19 +151,19 @@
       <div class="row g-3 mb-5">
         <div class="col-lg-8">
           <div class="rounded-4 overflow-hidden shadow-sm h-100">
-            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80" alt="Super Deluxe Mountain View Room Interior" class="w-100 h-100 object-fit-cover" style="min-height: 440px;">
+            <img src="images/property/super-deluxe-room-interior.webp" alt="Super Deluxe Mountain View Room Interior" class="w-100 h-100 object-fit-cover" style="min-height: 440px;">
           </div>
         </div>
         <div class="col-lg-4">
           <div class="d-flex flex-column gap-3 h-100">
             <div class="rounded-3 overflow-hidden shadow-sm flex-grow-1">
-              <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&q=80" alt="King Bed with Thermostatic Electric Heating Blankets" class="w-100 h-100 object-fit-cover" style="min-height: 135px;">
+              <img src="images/property/attic-suite-mountain-window.webp" alt="King Bed with Thermostatic Electric Heating Blankets" class="w-100 h-100 object-fit-cover" style="min-height: 135px;">
             </div>
             <div class="rounded-3 overflow-hidden shadow-sm flex-grow-1">
-              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Snow Mountain Balcony Panorama" class="w-100 h-100 object-fit-cover" style="min-height: 135px;">
+              <img src="images/property/premium-timber-guestroom.webp" alt="Snow Mountain Balcony Panorama" class="w-100 h-100 object-fit-cover" style="min-height: 135px;">
             </div>
             <div class="rounded-3 overflow-hidden shadow-sm flex-grow-1">
-              <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80" alt="Kashmiri Kehwa & Fresh Tea Service" class="w-100 h-100 object-fit-cover" style="min-height: 135px;">
+              <img src="images/property/hotel-entrance-foyer.webp" alt="Kashmiri Kehwa & Fresh Tea Service" class="w-100 h-100 object-fit-cover" style="min-height: 135px;">
             </div>
           </div>
         </div>
@@ -282,50 +288,21 @@
                 <h3 class="font-serif fs-4 mb-0">Reserve Super Deluxe</h3>
               </div>
 
-              <form id="suiteBookingForm" onsubmit="event.preventDefault(); window.sendWhatsAppBooking('suiteBookingForm');">
-                <input type="hidden" name="room_type" value="Super Deluxe Mountain View (₹3,499/night)">
-                <div class="mb-3 form-lux">
-                  <label><i class="bi bi-person me-1"></i> Your Name *</label>
-                  <input type="text" name="guest_name" class="form-control" placeholder="Full Name" required>
-                </div>
-                <div class="mb-3 form-lux">
-                  <label><i class="bi bi-phone me-1"></i> Phone / WhatsApp *</label>
-                  <input type="tel" name="guest_phone" class="form-control" placeholder="+91 9876543210" required>
-                </div>
-                <div class="row g-2 mb-3">
-                  <div class="col-6 form-lux">
-                    <label><i class="bi bi-calendar-event me-1"></i> Check-in *</label>
-                    <input type="date" name="checkin_date" class="form-control checkin-date" required>
-                  </div>
-                  <div class="col-6 form-lux">
-                    <label><i class="bi bi-calendar-check me-1"></i> Check-out *</label>
-                    <input type="date" name="checkout_date" class="form-control checkout-date" required>
-                  </div>
-                </div>
-                <div class="mb-3 form-lux">
-                  <label><i class="bi bi-people me-1"></i> Guests</label>
-                  <select name="guests_count" class="form-select">
-                    <option value="1 Adult">1 Adult</option>
-                    <option value="2 Adults" selected>2 Adults</option>
-                    <option value="2 Adults + 1 Child">2 Adults + 1 Child</option>
-                    <option value="3 Adults">3 Adults (+Extra Mattress)</option>
-                  </select>
-                </div>
-                <div class="mb-3 form-lux">
-                  <label><i class="bi bi-chat-text me-1"></i> Special Requests</label>
-                  <textarea name="special_requests" class="form-control" rows="2" placeholder="Airport transfer, meal plans, heater requests..."></textarea>
-                </div>
-
-                <button type="submit" class="btn btn-brand-green w-100 py-3 mb-2">
-                  <i class="bi bi-calendar2-check me-2 fs-5"></i> Submit Reservation Request
-                </button>
-                <a href="https://www.makemytrip.com/hotels/sonamarg_walk_inn-details-sonmarg.html" target="_blank" rel="noopener" class="btn btn-mmt w-100 justify-content-center py-2 mb-2">
-                  <i class="bi bi-shield-check"></i> Book via MakeMyTrip
-                </a>
-                <a href="https://www.goibibo.com/hotels/sonamarg-walk-inn-hotel-in-sonamarg-6536402134097979937/" target="_blank" rel="noopener" class="btn btn-outline-dark w-100 justify-content-center py-2 mb-3">
-                  Book via Goibibo
-                </a>
-              </form>
+              <p class="small text-muted mb-3">
+                Submit our enquiry form with your preferred dates for instant front desk confirmation and special direct offer tariffs.
+              </p>
+              <a href="contact.html#enquiry-form" class="btn btn-brand-green w-100 py-3 mb-2">
+                <i class="bi bi-envelope-paper me-2 fs-5"></i> Send Room Enquiry
+              </a>
+              <a href="https://wa.me/917051479493?text=Hello%20Sonamarg%20Walk%20Inn,%20I%20would%20like%20to%20enquire%20about%20room%20availability." target="_blank" rel="noopener" class="btn btn-outline-green w-100 justify-content-center py-2 mb-2">
+                <i class="bi bi-whatsapp me-1"></i> Instant WhatsApp Desk
+              </a>
+              <a href="https://www.makemytrip.com/hotels/sonamarg_walk_inn-details-sonmarg.html" target="_blank" rel="noopener" class="btn btn-mmt w-100 justify-content-center py-2 mb-2">
+                <i class="bi bi-shield-check"></i> Book via MakeMyTrip
+              </a>
+              <a href="https://www.goibibo.com/hotels/sonamarg-walk-inn-hotel-in-sonamarg-6536402134097979937/" target="_blank" rel="noopener" class="btn btn-outline-dark w-100 justify-content-center py-2 mb-3">
+                Book via Goibibo
+              </a>
 
               <div class="border-top pt-3 text-center">
                 <span class="small text-muted d-block mb-1">Direct Front Desk Call:</span>
@@ -353,7 +330,7 @@
         <div class="col-md-4">
           <div class="luxury-card h-100 d-flex flex-column">
             <div class="luxury-card-img-wrap" style="height: 220px;">
-              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80" alt="River View Deluxe Room">
+              <img src="images/property/river-view-deluxe-room.webp" alt="River View Deluxe Room" loading="lazy">
               <span class="room-badge">Flagship</span>
             </div>
             <div class="p-4 d-flex flex-column flex-grow-1">
@@ -368,7 +345,7 @@
         <div class="col-md-4">
           <div class="luxury-card h-100 d-flex flex-column">
             <div class="luxury-card-img-wrap" style="height: 220px;">
-              <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=600&q=80" alt="Family Alpine Suite">
+              <img src="images/property/family-suite-twin-beds.webp" alt="Family Alpine Suite" loading="lazy">
               <span class="room-badge">Family Suite</span>
             </div>
             <div class="p-4 d-flex flex-column flex-grow-1">
@@ -383,7 +360,7 @@
         <div class="col-md-4">
           <div class="luxury-card h-100 d-flex flex-column">
             <div class="luxury-card-img-wrap" style="height: 220px;">
-              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80" alt="Executive Balcony Room">
+              <img src="images/property/executive-pine-room-tv.webp" alt="Executive Balcony Room" loading="lazy">
               <span class="room-badge">Executive</span>
             </div>
             <div class="p-4 d-flex flex-column flex-grow-1">
@@ -508,75 +485,6 @@
     </a>
   </div>
 
-  <!-- Global Booking Modal -->
-  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content modal-content-lux">
-        <div class="modal-header modal-header-lux">
-          <div>
-            <h2 class="modal-title font-serif text-white fs-4" id="bookingModalLabel">Book Your Stay at Hotel Sonamarg Walk Inn</h2>
-            <p class="mb-0 text-light small">Instant front desk confirmation & best rates guaranteed</p>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body p-4 p-md-5">
-          <form id="roomDetailGlobalBookingForm" onsubmit="event.preventDefault(); window.sendWhatsAppBooking('roomDetailGlobalBookingForm');">
-            <div class="row g-3">
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-person me-1"></i> Full Name *</label>
-                <input type="text" name="guest_name" class="form-control" placeholder="Enter your full name" required>
-              </div>
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-phone me-1"></i> Mobile / WhatsApp Number *</label>
-                <input type="tel" name="guest_phone" class="form-control" placeholder="e.g. +91 9876543210" required>
-              </div>
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-calendar-event me-1"></i> Check-in Date *</label>
-                <input type="date" name="checkin_date" class="form-control checkin-date" required>
-              </div>
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-calendar-check me-1"></i> Check-out Date *</label>
-                <input type="date" name="checkout_date" class="form-control checkout-date" required>
-              </div>
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-door-open me-1"></i> Select Room Type *</label>
-                <select name="room_type" id="modalRoomSelect" class="form-select" required>
-                  <option value="Super Deluxe Mountain View (₹3,499/night)" selected>Super Deluxe Mountain View (₹3,499/night)</option>
-                  <option value="River View Deluxe Room (₹2,799/night - Direct Offer)">River View Deluxe Room (₹2,799/night - Direct Offer)</option>
-                  <option value="Family Alpine Suite (₹4,999/night)">Family Alpine Suite (₹4,999/night)</option>
-                  <option value="Executive Balcony Room (₹3,199/night)">Executive Balcony Room (₹3,199/night)</option>
-                </select>
-              </div>
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-people me-1"></i> Total Guests</label>
-                <select name="guests_count" class="form-select">
-                  <option value="1 Adult">1 Adult</option>
-                  <option value="2 Adults" selected>2 Adults</option>
-                  <option value="2 Adults + 1 Child">2 Adults + 1 Child</option>
-                  <option value="3 Adults">3 Adults</option>
-                  <option value="4+ Family / Group">4+ Family / Group</option>
-                </select>
-              </div>
-              <div class="col-12 form-lux">
-                <label><i class="bi bi-chat-left-text me-1"></i> Special Requests (Optional)</label>
-                <textarea name="special_requests" class="form-control" rows="2" placeholder="Heater requirements, airport transfer, Wazwan requests..."></textarea>
-              </div>
-              <div class="col-12 pt-3">
-                <div class="d-flex flex-column flex-sm-row gap-3">
-                  <button type="submit" class="btn btn-brand-green flex-grow-1 py-3">
-                    <i class="bi bi-whatsapp fs-5"></i> Send WhatsApp Booking
-                  </button>
-                  <a href="https://www.makemytrip.com/hotels/sonamarg_walk_inn-details-sonmarg.html" target="_blank" rel="noopener" class="btn btn-mmt justify-content-center py-3 px-4">
-                    <i class="bi bi-shield-check fs-5"></i> MakeMyTrip
-                  </a>
-                </div>
-              </div>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>

@@ -7,7 +7,14 @@
   <meta name="description" content="Contact Hotel Sonamarg Walk Inn front desk: Call +91 8494006425 / WhatsApp +91 7051479493. Address: Estate Sonamarg, Sonamarg Market, Kashmir 191203. Email: info@hotelsonamargwalkinn.in. 24/7 assistance.">
   <meta name="keywords" content="hotel sonamarg walk inn contact number, sonamarg walk inn phone number, sonamarg walk inn address, sonamarg walk inn whatsapp, hotel sonamarg walk inn email, sonamarg walk inn pin code 191203">
   <link rel="canonical" href="https://hotelsonamargwalkinn.in/contact.html">
-  <link rel="icon" type="image/png" href="images/logo.png">
+  <!-- Favicons (Extracted from Official Hotel Logo) -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#07351A">
 
   <!-- Open Graph
   <meta property="og:site_name" content="Hotel Sonamarg Walk Inn"> -->
@@ -27,6 +34,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/style.css">
+  <!-- Google reCAPTCHA Invisible -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -58,16 +67,17 @@
   </script>
 </head>
 <body>
-
-  <!-- Top Contact Bar -->
-  <!-- Top Bar: Address & Phone Number Only -->
-  <div class="site-topbar d-none d-md-block">
+  <!-- Top Bar: Map Link (Desktop), Phone & Email (Desktop & Mobile) -->
+  <div class="site-topbar">
     <div class="container px-3 d-flex justify-content-between align-items-center">
-      <div class="d-flex align-items-center">
-        <span><i class="bi bi-geo-alt me-1 text-white"></i> Estate Sonamarg, Sonamarg Market, Kashmir 191203</span>
+      <div class="d-none d-md-flex align-items-center">
+        <a href="https://maps.google.com/?q=Hotel+Sonamarg+Walk+Inn,+Sonamarg,+Jammu+and+Kashmir+191203" target="_blank" rel="noopener" aria-label="View Hotel Sonamarg Walk Inn on Google Maps">
+          <i class="bi bi-geo-alt-fill text-white"></i> Estate Sonamarg, Sonamarg Market &bull; View Map
+        </a>
       </div>
-      <div class="d-flex align-items-center">
-        <a href="tel:+918494006425"><i class="bi bi-telephone-fill me-1 text-white"></i> +91 8494006425</a>
+      <div class="site-topbar-right">
+        <a href="tel:+918494006425"><i class="bi bi-telephone-fill text-white"></i> +91 8494006425</a>
+        <a href="mailto:info@hotelsonamargwalkinn.in"><i class="bi bi-envelope-fill text-white"></i> info@hotelsonamargwalkinn.in</a>
       </div>
     </div>
   </div>
@@ -93,9 +103,7 @@
           <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
           <li class="nav-item"><a class="nav-link active" href="contact.html">Contact Us</a></li>
           <li class="nav-item ms-lg-3 my-2 my-lg-0">
-            <button class="btn btn-brand-green btn-sm" data-bs-toggle="modal" data-bs-target="#bookingModal">
-              <i class="bi bi-calendar2-check"></i> Book Now
-            </button>
+            <a href="#enquiry-form" class="btn btn-brand-green btn-sm"><i class="bi bi-envelope-paper"></i> Enquire Now</a>
           </li>
         </ul>
       </div>
@@ -178,50 +186,46 @@
       </div>
 
       <!-- Main Form & Travel Info Section -->
-      <div class="row g-5">
-        <!-- Contact Form -->
+      <div class="row g-5" id="enquiry-form">
+        <!-- Single Enquiry Form -->
         <div class="col-lg-7">
           <div class="bg-white border rounded-4 shadow-sm p-4 p-md-5">
-            <h2 class="font-serif fs-3 mb-2">Send Us a Direct Message</h2>
+            <h2 class="font-serif fs-3 mb-2">Hotel &amp; Booking Enquiry Form</h2>
             <p class="text-muted small mb-4">
-              Submit your inquiry below and our front desk will reply via WhatsApp or phone within minutes.
+              Send your room, dining, or travel enquiry below and our front desk will get back to you promptly.
             </p>
 
-            <div id="contactSuccessAlert" class="alert alert-success d-none mb-4" role="alert">
-              <i class="bi bi-check-circle-fill me-2"></i> Thank you! Your message has been prepared for WhatsApp. Our team will assist you shortly.
-            </div>
+            <div id="enquiryFormAlert" class="alert alert-warning d-none mb-4" role="alert"></div>
 
-            <form id="contactPageForm" onsubmit="event.preventDefault(); window.sendContactMessage('contactPageForm');">
+            <form id="enquiryForm" action="https://send.crescentitsolutions.in/pearl/sonamargwalkinn.php" method="POST">
               <div class="row g-3">
-                <div class="col-md-6 form-lux">
-                  <label><i class="bi bi-person me-1"></i> Full Name *</label>
-                  <input type="text" name="name" class="form-control" placeholder="Your name" required>
+                <div class="col-12 form-lux">
+                  <label for="enquiryName"><i class="bi bi-person me-1"></i> Full Name *</label>
+                  <input type="text" id="enquiryName" name="name" class="form-control" placeholder="Enter your full name" required>
                 </div>
                 <div class="col-md-6 form-lux">
-                  <label><i class="bi bi-phone me-1"></i> WhatsApp / Mobile *</label>
-                  <input type="tel" name="phone" class="form-control" placeholder="+91 9876543210" required>
+                  <label for="enquiryPhone"><i class="bi bi-phone me-1"></i> Mobile Number *</label>
+                  <input type="tel" id="enquiryPhone" name="phone" class="form-control" placeholder="+91 9876543210" required>
                 </div>
                 <div class="col-md-6 form-lux">
-                  <label><i class="bi bi-envelope me-1"></i> Email Address</label>
-                  <input type="email" name="email" class="form-control" placeholder="name@example.com">
-                </div>
-                <div class="col-md-6 form-lux">
-                  <label><i class="bi bi-tag me-1"></i> Subject *</label>
-                  <select name="subject" class="form-select">
-                    <option value="Room Booking Inquiry">Room Booking Inquiry</option>
-                    <option value="Airport Taxi / Pickup Assistance">Airport Taxi / Pickup Assistance</option>
-                    <option value="Kashmiri Wazwan / Restaurant Table">Kashmiri Wazwan / Restaurant Table</option>
-                    <option value="Thajiwas Glacier / Trekking Guide">Thajiwas Glacier / Trekking Guide</option>
-                    <option value="General Question">General Question</option>
-                  </select>
+                  <label for="enquiryEmail"><i class="bi bi-envelope me-1"></i> Email Address *</label>
+                  <input type="email" id="enquiryEmail" name="email" class="form-control" placeholder="name@example.com" required>
                 </div>
                 <div class="col-12 form-lux">
-                  <label><i class="bi bi-pencil-square me-1"></i> Your Message / Travel Dates *</label>
-                  <textarea name="message" class="form-control" rows="4" placeholder="Tell us your tentative travel dates, number of guests, or specific queries..." required></textarea>
+                  <label for="enquiryMessage"><i class="bi bi-pencil-square me-1"></i> Message *</label>
+                  <textarea id="enquiryMessage" name="message" class="form-control" rows="4" placeholder="Share your check-in/check-out dates, room preference, guests, or enquiry..." required></textarea>
                 </div>
                 <div class="col-12 pt-2">
-                  <button type="submit" class="btn btn-brand-green w-100 py-3">
-                    <i class="bi bi-send-fill me-2"></i> Send Message via WhatsApp
+                  <div id="enquiryRecaptcha"
+                       class="g-recaptcha mb-3"
+                       data-sitekey="6LeodNUpAAAAAGbFMseJEb3axCd4E4wAlVUfMgQw"
+                       data-callback="onEnquiryRecaptchaSuccess"
+                       data-error-callback="onEnquiryRecaptchaError"
+                       data-expired-callback="onEnquiryRecaptchaExpired"
+                       data-badge="inline"
+                       data-size="invisible"></div>
+                  <button type="submit" id="enquirySubmitBtn" class="btn btn-brand-green w-100 py-3">
+                    <i class="bi bi-send-fill me-2"></i> Send Enquiry
                   </button>
                 </div>
               </div>
@@ -507,75 +511,6 @@
     </a>
   </div>
 
-  <!-- Global Booking Modal -->
-  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content modal-content-lux">
-        <div class="modal-header modal-header-lux">
-          <div>
-            <h2 class="modal-title font-serif text-white fs-4" id="bookingModalLabel">Book Your Stay at Hotel Sonamarg Walk Inn</h2>
-            <p class="mb-0 text-light small">Instant front desk confirmation & best rates guaranteed</p>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body p-4 p-md-5">
-          <form id="contactBookingForm" onsubmit="event.preventDefault(); window.sendWhatsAppBooking('contactBookingForm');">
-            <div class="row g-3">
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-person me-1"></i> Full Name *</label>
-                <input type="text" name="guest_name" class="form-control" placeholder="Enter your full name" required>
-              </div>
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-phone me-1"></i> Mobile / WhatsApp Number *</label>
-                <input type="tel" name="guest_phone" class="form-control" placeholder="e.g. +91 9876543210" required>
-              </div>
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-calendar-event me-1"></i> Check-in Date *</label>
-                <input type="date" name="checkin_date" class="form-control checkin-date" required>
-              </div>
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-calendar-check me-1"></i> Check-out Date *</label>
-                <input type="date" name="checkout_date" class="form-control checkout-date" required>
-              </div>
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-door-open me-1"></i> Select Room Type *</label>
-                <select name="room_type" id="modalRoomSelect" class="form-select" required>
-                  <option value="River View Deluxe Room (₹2,799/night - Direct Offer)" selected>River View Deluxe Room (₹2,799/night - Direct Offer)</option>
-                  <option value="Super Deluxe Mountain View (₹3,499/night)">Super Deluxe Mountain View (₹3,499/night)</option>
-                  <option value="Family Alpine Suite (₹4,999/night)">Family Alpine Suite (₹4,999/night)</option>
-                  <option value="Executive Balcony Room (₹3,199/night)">Executive Balcony Room (₹3,199/night)</option>
-                </select>
-              </div>
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-people me-1"></i> Total Guests</label>
-                <select name="guests_count" class="form-select">
-                  <option value="1 Adult">1 Adult</option>
-                  <option value="2 Adults" selected>2 Adults</option>
-                  <option value="2 Adults + 1 Child">2 Adults + 1 Child</option>
-                  <option value="3 Adults">3 Adults</option>
-                  <option value="4+ Family / Group">4+ Family / Group</option>
-                </select>
-              </div>
-              <div class="col-12 form-lux">
-                <label><i class="bi bi-chat-left-text me-1"></i> Special Requests (Optional)</label>
-                <textarea name="special_requests" class="form-control" rows="2" placeholder="Heater requirements, airport transfer, Wazwan requests..."></textarea>
-              </div>
-              <div class="col-12 pt-3">
-                <div class="d-flex flex-column flex-sm-row gap-3">
-                  <button type="submit" class="btn btn-brand-green flex-grow-1 py-3">
-                    <i class="bi bi-whatsapp fs-5"></i> Send WhatsApp Booking
-                  </button>
-                  <a href="https://www.makemytrip.com/hotels/sonamarg_walk_inn-details-sonmarg.html" target="_blank" rel="noopener" class="btn btn-mmt justify-content-center py-3 px-4">
-                    <i class="bi bi-shield-check fs-5"></i> MakeMyTrip
-                  </a>
-                </div>
-              </div>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>

@@ -21,9 +21,14 @@
   <meta name="twitter:title" content="Photo Gallery & Property Tour | Hotel Sonamarg Walk Inn">
   <meta name="twitter:description" content="Browse high-resolution photographs of our luxury riverside rooms, dining, mountain balconies, and Sonamarg landscapes.">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="images/logo.png">
+  <!-- Favicons (Extracted from Official Hotel Logo) -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#07351A">
 
   <!-- Bootstrap 5.3 CSS & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -58,15 +63,17 @@
   </script>
 </head>
 <body>
-
-  <!-- Top Bar: Address & Phone Number Only -->
-  <div class="site-topbar d-none d-md-block">
+  <!-- Top Bar: Map Link (Desktop), Phone & Email (Desktop & Mobile) -->
+  <div class="site-topbar">
     <div class="container px-3 d-flex justify-content-between align-items-center">
-      <div class="d-flex align-items-center">
-        <span><i class="bi bi-geo-alt me-1 text-white"></i> Estate Sonamarg, Sonamarg Market, Kashmir 191203</span>
+      <div class="d-none d-md-flex align-items-center">
+        <a href="https://maps.google.com/?q=Hotel+Sonamarg+Walk+Inn,+Sonamarg,+Jammu+and+Kashmir+191203" target="_blank" rel="noopener" aria-label="View Hotel Sonamarg Walk Inn on Google Maps">
+          <i class="bi bi-geo-alt-fill text-white"></i> Estate Sonamarg, Sonamarg Market &bull; View Map
+        </a>
       </div>
-      <div class="d-flex align-items-center">
-        <a href="tel:+918494006425"><i class="bi bi-telephone-fill me-1 text-white"></i> +91 8494006425</a>
+      <div class="site-topbar-right">
+        <a href="tel:+918494006425"><i class="bi bi-telephone-fill text-white"></i> +91 8494006425</a>
+        <a href="mailto:info@hotelsonamargwalkinn.in"><i class="bi bi-envelope-fill text-white"></i> info@hotelsonamargwalkinn.in</a>
       </div>
     </div>
   </div>
@@ -92,26 +99,20 @@
           <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
           <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
           <li class="nav-item ms-lg-3 my-2 my-lg-0">
-            <button class="btn btn-gold btn-sm" data-bs-toggle="modal" data-bs-target="#bookingModal">
-              <i class="bi bi-calendar2-check"></i> Book Now
-            </button>
+            <a href="contact.html#enquiry-form" class="btn btn-gold btn-sm"><i class="bi bi-envelope-paper"></i> Enquire Now</a>
           </li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Page Header -->
-  <header class="page-header text-center">
-    <div class="container">
-      <span class="badge-gold mb-3 d-inline-block">Visual Tour & Photo Gallery</span>
-      <h1 class="page-header-title text-white">Moments in the Meadow of Gold</h1>
-      <p class="page-header-lead">
-        Explore our riverside boutique retreat, comfortable alpine suites, authentic Kashmiri Wazwan dining, and breathtaking Himalayan vistas.
-      </p>
+  <!-- Subpage Header -->
+  <header class="subpage-hero" style="background-image: url('images/property/hotel-entrance-foyer.webp');">
+    <div class="container text-center">
+      <h1 class="display-4 text-white font-serif mb-3">Moments in the Meadow of Gold</h1>
       <nav aria-label="breadcrumb">
-        <ol class="breadcrumb justify-content-center mb-0 mt-3">
-          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <ol class="breadcrumb justify-content-center text-white mb-0">
+          <li class="breadcrumb-item"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
           <li class="breadcrumb-item active text-white" aria-current="page">Gallery</li>
         </ol>
       </nav>
@@ -127,7 +128,8 @@
         <h2 class="section-title">Property & Experience Photography</h2>
         <div class="d-flex flex-wrap justify-content-center gap-2 mt-4" role="group" aria-label="Gallery category filters">
           <button type="button" class="gallery-filter-btn active" data-filter="all">All Photos</button>
-          <button type="button" class="gallery-filter-btn" data-filter="rooms">Rooms & Balconies</button>
+          <button type="button" class="gallery-filter-btn" data-filter="exterior">Hotel Exterior</button>
+          <button type="button" class="gallery-filter-btn" data-filter="rooms">Rooms & Suites</button>
           <button type="button" class="gallery-filter-btn" data-filter="dining">Dining & Wazwan</button>
           <button type="button" class="gallery-filter-btn" data-filter="glaciers">Glaciers & Peaks</button>
           <button type="button" class="gallery-filter-btn" data-filter="nature">River & Outdoors</button>
@@ -137,12 +139,124 @@
       <!-- Photo Grid -->
       <div class="row g-4" id="galleryGrid">
 
-        <!-- 1. River View Deluxe Room -->
+        <!-- Exterior 1. Hotel Facade -->
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="exterior">
+          <div class="gallery-card" onclick="openLightbox(this)" data-img="images/property/hotel-exterior-facade.webp" data-title="Hotel Sonamarg Walk Inn — Property Exterior" data-caption="Our three-story mountain lodge tucked beneath dramatic Himalayan cliffs in Estate Sonamarg with crisp alpine balconies.">
+            <div class="gallery-card-img-wrap">
+              <span class="gallery-badge">Hotel Exterior</span>
+              <img src="images/property/hotel-exterior-facade.webp" alt="Hotel Sonamarg Walk Inn Exterior Building" style="object-position: center 78%;" loading="lazy">
+              <div class="gallery-overlay">
+                <h3>Hotel Sonamarg Walk Inn Facade</h3>
+                <p><i class="bi bi-arrows-fullscreen me-1"></i> Click to view full photo</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exterior 2. Entrance Foyer -->
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="exterior">
+          <div class="gallery-card" onclick="openLightbox(this)" data-img="images/property/hotel-entrance-foyer.webp" data-title="Welcome Entrance & Timber Gable Porch" data-caption="Glass-enclosed welcome foyer with traditional Kashmiri timber gable trim opening straight toward pine-clad mountain slopes.">
+            <div class="gallery-card-img-wrap">
+              <span class="gallery-badge">Hotel Exterior</span>
+              <img src="images/property/hotel-entrance-foyer.webp" alt="Hotel Sonamarg Walk Inn Welcome Entrance Porch" loading="lazy">
+              <div class="gallery-overlay">
+                <h3>Main Welcome Entrance Porch</h3>
+                <p><i class="bi bi-arrows-fullscreen me-1"></i> Click to view full photo</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exterior 3. Balcony & Signage Facade -->
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="exterior">
+          <div class="gallery-card" onclick="openLightbox(this)" data-img="images/property/hotel-exterior-balcony-view.webp" data-title="Exterior Balconies & Property Frontage" data-caption="Sunlit private sit-out balconies and welcoming entrance signage at Estate Sonamarg Market.">
+            <div class="gallery-card-img-wrap">
+              <span class="gallery-badge">Hotel Exterior</span>
+              <img src="images/property/hotel-exterior-balcony-view.webp" alt="Hotel Balconies and Front Signage" style="object-position: center 72%;" loading="lazy">
+              <div class="gallery-overlay">
+                <h3>Front Facade & Guest Balconies</h3>
+                <p><i class="bi bi-arrows-fullscreen me-1"></i> Click to view full photo</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Feature: Mountain View King Bedroom -->
         <div class="col-lg-4 col-md-6 gallery-item" data-category="rooms">
-          <div class="gallery-card" onclick="openLightbox(this)" data-img="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80" data-title="River View Deluxe Room" data-caption="Our flagship 180 sq. ft. suite with plush King bed, private balcony, and panoramic views of the glacial Sindh River.">
+          <div class="gallery-card" onclick="openLightbox(this)" data-img="images/property/mountain-view-king-room.webp" data-title="Mountain Window King Room" data-caption="Sunlit wooden guestroom with embroidered Kashmiri cushions, private heated bedding, and window overlooking alpine slopes.">
             <div class="gallery-card-img-wrap">
               <span class="gallery-badge">Rooms & Suites</span>
-              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="River View Deluxe Room Interior" loading="lazy">
+              <img src="images/property/mountain-view-king-room.webp" alt="Mountain View King Room Interior" loading="lazy">
+              <div class="gallery-overlay">
+                <h3>Mountain View King Room</h3>
+                <p><i class="bi bi-arrows-fullscreen me-1"></i> Click to view full photo</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Feature: Attic Seating Corner -->
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="rooms">
+          <div class="gallery-card" onclick="openLightbox(this)" data-img="images/property/attic-deluxe-sitting-corner.webp" data-title="Attic Deluxe Room & Sitting Nook" data-caption="Twin emerald velvet lounge chairs beside picture windows in our timber-lined top-floor suite.">
+            <div class="gallery-card-img-wrap">
+              <span class="gallery-badge">Rooms & Suites</span>
+              <img src="images/property/attic-deluxe-sitting-corner.webp" alt="Attic Deluxe Room Seating Corner" loading="lazy">
+              <div class="gallery-overlay">
+                <h3>Attic Suite & Tea Corner</h3>
+                <p><i class="bi bi-arrows-fullscreen me-1"></i> Click to view full photo</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Feature: Suite Bed & Ceiling -->
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="rooms">
+          <div class="gallery-card" onclick="openLightbox(this)" data-img="images/property/suite-bed-and-ceiling.webp" data-title="Luxury Upholstered Suite Interior" data-caption="Tufted velvet headboard with illuminated floral accent, warm ambient cove ceiling, and smart TV entertainment.">
+            <div class="gallery-card-img-wrap">
+              <span class="gallery-badge">Rooms & Suites</span>
+              <img src="images/property/suite-bed-and-ceiling.webp" alt="Suite Upholstered Bed and Ambient Ceiling" loading="lazy">
+              <div class="gallery-overlay">
+                <h3>Upholstered Headboard Suite</h3>
+                <p><i class="bi bi-arrows-fullscreen me-1"></i> Click to view full photo</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Feature: Premium Timber Guestroom -->
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="rooms">
+          <div class="gallery-card" onclick="openLightbox(this)" data-img="images/property/premium-timber-guestroom.webp" data-title="Timber-Paneled Guestroom & Wardrobe Entry" data-caption="All-wood insulation retains mountain warmth while Kashmiri floral accents bring cozy alpine character.">
+            <div class="gallery-card-img-wrap">
+              <span class="gallery-badge">Rooms & Suites</span>
+              <img src="images/property/premium-timber-guestroom.webp" alt="Premium Timber Guestroom View" loading="lazy">
+              <div class="gallery-overlay">
+                <h3>Warm Timber Guestroom</h3>
+                <p><i class="bi bi-arrows-fullscreen me-1"></i> Click to view full photo</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Feature: Cove Ceiling Portrait View -->
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="rooms">
+          <div class="gallery-card" onclick="openLightbox(this)" data-img="images/property/deluxe-room-cove-ceiling.webp" data-title="Circular Tray Ceiling & Reading Chair" data-caption="Warm recessed cove lighting, velvet armchair, floral curtains, and wall-mounted flat-screen TV.">
+            <div class="gallery-card-img-wrap">
+              <span class="gallery-badge">Rooms & Suites</span>
+              <img src="images/property/deluxe-room-cove-ceiling.webp" alt="Deluxe Room Circular Cove Ceiling" loading="lazy">
+              <div class="gallery-overlay">
+                <h3>Deluxe Cove Ceiling & Armchair</h3>
+                <p><i class="bi bi-arrows-fullscreen me-1"></i> Click to view full photo</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. River View Deluxe Room -->
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="rooms">
+          <div class="gallery-card" onclick="openLightbox(this)" data-img="images/property/river-view-deluxe-room.webp" data-title="River View Deluxe Room" data-caption="Our flagship 180 sq. ft. timber-paneled room with plush King bed, warm lighting, velvet seating, and river & valley views.">
+            <div class="gallery-card-img-wrap">
+              <span class="gallery-badge">Rooms & Suites</span>
+              <img src="images/property/river-view-deluxe-room.webp" alt="River View Deluxe Room Interior" loading="lazy">
               <div class="gallery-overlay">
                 <h3>River View Deluxe Room</h3>
                 <p><i class="bi bi-arrows-fullscreen me-1"></i> Click to view high-resolution photo</p>
@@ -195,10 +309,10 @@
 
         <!-- 5. Super Deluxe Room -->
         <div class="col-lg-4 col-md-6 gallery-item" data-category="rooms">
-          <div class="gallery-card" onclick="openLightbox(this)" data-img="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80" data-title="Super Deluxe Mountain View Room" data-caption="Spacious 220 sq. ft. room featuring elevated Himalayan peak vistas, thermostatic heating, and an expansive mountain balcony.">
+          <div class="gallery-card" onclick="openLightbox(this)" data-img="images/property/super-deluxe-room-interior.webp" data-title="Super Deluxe Mountain View Room" data-caption="Spacious timber-finished room featuring warm cove tray ceiling lighting, quilted headboard, velvet armchairs, and Himalayan views.">
             <div class="gallery-card-img-wrap">
               <span class="gallery-badge">Rooms & Suites</span>
-              <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80" alt="Super Deluxe Mountain View Bedroom" loading="lazy">
+              <img src="images/property/super-deluxe-room-interior.webp" alt="Super Deluxe Mountain View Bedroom" loading="lazy">
               <div class="gallery-overlay">
                 <h3>Super Deluxe Mountain View</h3>
                 <p><i class="bi bi-arrows-fullscreen me-1"></i> Click to view high-resolution photo</p>
@@ -237,10 +351,10 @@
 
         <!-- 8. Family Alpine Suite -->
         <div class="col-lg-4 col-md-6 gallery-item" data-category="rooms">
-          <div class="gallery-card" onclick="openLightbox(this)" data-img="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80" data-title="Family Alpine Suite (380 sq. ft.)" data-caption="Two comfortable double beds, dedicated living sitting lounge, and private panoramic balcony accommodating up to 5 family members.">
+          <div class="gallery-card" onclick="openLightbox(this)" data-img="images/property/family-suite-twin-beds.webp" data-title="Family Alpine Suite (360 sq. ft.)" data-caption="Spacious pine-paneled family suite featuring multiple beds, bright valley windows, seating chairs, and heated alpine comfort.">
             <div class="gallery-card-img-wrap">
               <span class="gallery-badge">Rooms & Suites</span>
-              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Family Alpine Suite with Living Space" loading="lazy">
+              <img src="images/property/family-suite-twin-beds.webp" alt="Family Alpine Suite with Multi-Bed Seating" loading="lazy">
               <div class="gallery-overlay">
                 <h3>Family Alpine Suite</h3>
                 <p><i class="bi bi-arrows-fullscreen me-1"></i> Click to view high-resolution photo</p>
@@ -265,10 +379,10 @@
 
         <!-- 10. Executive Balcony Room -->
         <div class="col-lg-4 col-md-6 gallery-item" data-category="rooms">
-          <div class="gallery-card" onclick="openLightbox(this)" data-img="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80" data-title="Executive Balcony Room Work & Leisure" data-caption="200 sq. ft. room with ergonomic workstation, high-speed Wi-Fi, pine forest views, and an expansive mountain balcony.">
+          <div class="gallery-card" onclick="openLightbox(this)" data-img="images/property/executive-pine-room-tv.webp" data-title="Executive Balcony Room" data-caption="Warm timber-lined executive room featuring smart flat-screen TV, plush King bed, cozy chairs, and panoramic alpine views.">
             <div class="gallery-card-img-wrap">
               <span class="gallery-badge">Rooms & Suites</span>
-              <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80" alt="Executive Balcony Room Interior" loading="lazy">
+              <img src="images/property/executive-pine-room-tv.webp" alt="Executive Balcony Room Interior" loading="lazy">
               <div class="gallery-overlay">
                 <h3>Executive Balcony Room</h3>
                 <p><i class="bi bi-arrows-fullscreen me-1"></i> Click to view high-resolution photo</p>
@@ -349,10 +463,10 @@
 
         <!-- 16. Private Mountain Balcony -->
         <div class="col-lg-4 col-md-6 gallery-item" data-category="rooms">
-          <div class="gallery-card" onclick="openLightbox(this)" data-img="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" data-title="Private Suite Balcony" data-caption="Sip hot morning tea while breathing crisp mountain pine air and listening to the soothing murmur of the Sindh River below.">
+          <div class="gallery-card" onclick="openLightbox(this)" data-img="images/property/attic-suite-mountain-window.webp" data-title="Attic Pine Suite & Mountain Window" data-caption="Enjoy soaring mountain vistas right beside your warm timber window seat in our top-floor pine attic suites.">
             <div class="gallery-card-img-wrap">
               <span class="gallery-badge">Rooms & Suites</span>
-              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Private Balcony with Himalayan Ridge Views" loading="lazy">
+              <img src="images/property/attic-suite-mountain-window.webp" alt="Attic Suite with Mountain Window View" loading="lazy">
               <div class="gallery-overlay">
                 <h3>Private Mountain Balcony</h3>
                 <p><i class="bi bi-arrows-fullscreen me-1"></i> Click to view high-resolution photo</p>
@@ -444,9 +558,7 @@
         </div>
         <div class="modal-footer border-0 pt-0 justify-content-between">
           <span class="text-white small"><i class="bi bi-geo-alt me-1 text-gold"></i> Hotel Sonamarg Walk Inn, Kashmir</span>
-          <button type="button" class="btn btn-gold btn-sm" data-bs-toggle="modal" data-bs-target="#bookingModal" data-bs-dismiss="modal">
-            <i class="bi bi-calendar2-check me-1"></i> Book This Experience
-          </button>
+          <a href="contact.html#enquiry-form" class="btn btn-gold btn-sm"><i class="bi bi-envelope-paper"></i> Enquire Now</a>
         </div>
       </div>
     </div>
@@ -561,84 +673,6 @@
     </a>
   </div>
 
-  <!-- Global Booking Modal -->
-  <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content modal-content-lux">
-        <div class="modal-header modal-header-lux">
-          <div>
-            <h2 class="modal-title font-serif text-white fs-4">Book Your Stay at Hotel Sonamarg Walk Inn</h2>
-            <p class="mb-0 text-light small">Instant front desk confirmation & best rates guaranteed</p>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body p-4 p-md-5">
-          <form id="galleryBookingForm" onsubmit="event.preventDefault(); window.sendWhatsAppBooking('galleryBookingForm');">
-            <div class="row g-3">
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-person me-1"></i> Full Name *</label>
-                <input type="text" name="guest_name" class="form-control" placeholder="Enter your full name" required>
-              </div>
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-phone me-1"></i> Mobile / WhatsApp Number *</label>
-                <input type="tel" name="guest_phone" class="form-control" placeholder="e.g. +91 9876543210" required>
-              </div>
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-calendar-event me-1"></i> Check-in Date *</label>
-                <input type="date" name="checkin_date" class="form-control checkin-date" required>
-              </div>
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-calendar-check me-1"></i> Check-out Date *</label>
-                <input type="date" name="checkout_date" class="form-control checkout-date" required>
-              </div>
-              <div class="col-md-6 form-lux">
-                <label><i class="bi bi-door-open me-1"></i> Select Room Type *</label>
-                <select name="room_type" id="modalRoomSelect" class="form-select" required>
-                  <option value="River View Deluxe Room (₹2,799/night - Direct Offer)" selected>River View Deluxe Room (₹2,799/night - Direct Offer)</option>
-                  <option value="Super Deluxe Mountain View (₹3,499/night)">Super Deluxe Mountain View (₹3,499/night)</option>
-                  <option value="Family Alpine Suite (₹4,999/night)">Family Alpine Suite (₹4,999/night)</option>
-                  <option value="Executive Balcony Room (₹3,199/night)">Executive Balcony Room (₹3,199/night)</option>
-                </select>
-              </div>
-              <div class="col-md-3 form-lux">
-                <label><i class="bi bi-people me-1"></i> Adults</label>
-                <select name="adults_count" class="form-select">
-                  <option value="1">1 Adult</option>
-                  <option value="2" selected>2 Adults</option>
-                  <option value="3">3 Adults</option>
-                  <option value="4+">4+ Adults</option>
-                </select>
-              </div>
-              <div class="col-md-3 form-lux">
-                <label><i class="bi bi-emoji-smile me-1"></i> Children</label>
-                <select name="children_count" class="form-select">
-                  <option value="0" selected>0 Children</option>
-                  <option value="1">1 Child</option>
-                  <option value="2">2 Children</option>
-                  <option value="3+">3+ Children</option>
-                </select>
-              </div>
-              <div class="col-12 form-lux">
-                <label><i class="bi bi-chat-left-text me-1"></i> Special Requests (Optional)</label>
-                <textarea name="special_requests" class="form-control" rows="2" placeholder="e.g. Early check-in, river-facing high floor, airport transfer from Srinagar..."></textarea>
-              </div>
-            </div>
-
-            <div class="alert alert-light border mt-4 mb-3 d-flex align-items-center gap-2 text-muted small">
-              <i class="bi bi-shield-lock text-brand-green fs-5"></i>
-              <span>Direct Booking Advantage: Free cancellation up to 48 hrs before check-in & complimentary Kashmiri Kehwa on arrival.</span>
-            </div>
-
-            <div class="d-grid mt-3">
-              <button type="submit" class="btn btn-brand-green btn-lg">
-                <i class="bi bi-whatsapp me-2"></i> Submit & Send to Official WhatsApp
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
